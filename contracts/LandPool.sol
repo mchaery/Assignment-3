@@ -16,9 +16,17 @@ contract LandPool {
     bool public liquidityInitialized;
 
     error NotImplemented();
+    error InvalidAddresses();
+    error Unauthorized();
+    error InvalidYear();
+    error LiquidityAlreadyInitialized();
 
     constructor(address usdcAddress, address landAddress, address adminAddress) {
         // TODO(student): reject zero addresses and identical token addresses.
+        if (
+            usdcAddress == address(0) || landAddress == address(0) ||
+            adminAddress == address(0) || usdcAddress == landAddress
+        ) revert InvalidAddresses();
         usdc = IERC20(usdcAddress);
         land = IERC20(landAddress);
         admin = adminAddress;
@@ -30,7 +38,13 @@ contract LandPool {
         // directly in this pool. Set liquidityInitialized atomically.
         // If either mint fails, both token supplies and this flag must roll back.
         // Use the token contracts' typed interfaces for these calls.
-        revert NotImplemented();
+        if (msg.sender != admin) revert Unauthorized();
+        if (currentYear != 0) revert InvalidYear();
+        if (liquidityInitialized) revert LiquidityAlreadyInitialized();
+
+        liquidityInitialized = true;
+        MockUSDC(address(usdc)).mintInitialSupply();
+        LandToken(address(land)).mintInitialSupply();
     }
 
     function requestUsdc(uint256 usdcAmount) external {
