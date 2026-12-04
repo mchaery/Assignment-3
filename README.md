@@ -46,7 +46,7 @@ Use a dedicated test wallet funded with Sepolia ETH for gas. Keep `.env` and you
 | [Advance to Year 5](https://sepolia.etherscan.io/tx/0xe90363bebad168973ad0caae444dbd6bf53350f4b864cb70f4234b9368b4e736) | 80 | 20 | 920 | 80 |
 | [Sell 20 LAND at Year 5](https://sepolia.etherscan.io/tx/0xa0525999734dab0bd7343ac58daf8887dd211513abb18f43a1df0f2cfeb104ab) | 180 | 0 | 820 | 100 |
 
-**Recording** — The demonstration was recorded. The share link or submitted MP4 filename is pending.
+**Recording** — [Watch the end-to-end Sepolia demonstration on Google Drive](https://drive.google.com/file/d/1FtMJsodxZzQEx9M0l-2_0FYhtM-ky_eW/view?usp=sharing).
 
 ### Sale proceeds
 
